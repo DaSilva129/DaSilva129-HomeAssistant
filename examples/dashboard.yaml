@@ -1,0 +1,64 @@
+# Exemple de tableau de bord HA Epure
+# Dans Home Assistant : Tableau de bord → ⋮ → Modifier → ⋮ → Éditer en YAML
+# Remplace les entity_id par les tiens (Paramètres → Appareils et services → Entités).
+
+title: Maison
+views:
+  - title: Maison
+    path: maison
+    icon: mdi:home
+    type: masonry
+    cards:
+      # Ampoule Tapo : bouton rotatif de luminosité + interrupteur
+      - type: custom:ha-epure-card
+        entity: light.tapo_bureau
+        name: Bureau
+
+      # Prise Tapo : interrupteur LED (détecté automatiquement)
+      - type: custom:ha-epure-card
+        entity: switch.tapo_prise_machine_a_laver
+        name: Machine à laver
+
+      # Capteur de température : jauge analogique (détectée automatiquement)
+      # min / max sont optionnels, ils écrasent les valeurs par défaut
+      - type: custom:ha-epure-card
+        entity: sensor.tapo_salon_temperature
+        name: Salon
+        min: 0
+        max: 40
+
+      # Forcer un widget si la détection automatique ne convient pas
+      - type: custom:ha-epure-card
+        entity: sensor.compteur_energie
+        name: Énergie
+        widget: digital
+
+      # Climatisation : anneau de température, consigne, modes
+      - type: custom:ha-epure-card
+        entity: climate.clim_chambre
+        name: Clim chambre
+
+      # Météo : icône, température et prévisions 5 jours
+      - type: custom:ha-epure-card
+        entity: weather.maison
+        name: Météo
+
+      # Enceinte ou lecteur multimédia : transport et volume
+      - type: custom:ha-epure-card
+        entity: media_player.enceinte_salon
+        name: Enceinte
+
+      # Volet roulant : position et commandes
+      - type: custom:ha-epure-card
+        entity: cover.volet_salon
+        name: Volet
+
+      # Détecteur binaire (porte, mouvement) : voyant LED
+      - type: custom:ha-epure-card
+        entity: binary_sensor.porte_entree
+        name: Porte d'entrée
+
+      # Script ou scène : bouton d'action
+      - type: custom:ha-epure-card
+        entity: script.bonne_nuit
+        name: Bonne nuit

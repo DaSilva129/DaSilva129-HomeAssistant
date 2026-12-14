@@ -1,0 +1,21 @@
+# Thème « HA Epure » : carbone et ambre
+# Installation : copier ce fichier dans /config/themes/
+# puis activer le thème dans Profil → Thème (mode sombre).
+
+ha-epure:
+  modes:
+    dark:
+      primary-color: "#ffa64d"
+      accent-color: "#ffa64d"
+      state-icon-color: "#ffa64d"
+      switch-checked-color: "#ffa64d"
+      primary-background-color: "#0f0e0c"
+      secondary-background-color: "#15130f"
+      card-background-color: "#1a1815"
+      primary-text-color: "#e8e2d6"
+      secondary-text-color: "#8a8175"
+      disabled-text-color: "#5b5349"
+      divider-color: "#2b2620"
+      primary-font-family: "'Barlow Condensed', 'Segoe UI', system-ui, sans-serif"
+      ha-card-border-radius: "6px"
+      ha-card-box-shadow: "0 6px 18px rgba(0, 0, 0, 0.45)"
